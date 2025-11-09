@@ -5,7 +5,11 @@
     android:layout_height="match_parent"
     android:background="#1a1a1a"
     android:padding="20dp">
-
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:padding="20dp">
     <!-- Container principal du compteur -->
     <androidx.cardview.widget.CardView
         android:layout_width="match_parent"
@@ -103,9 +107,9 @@
                             android:id="@+id/tvTarif"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="27.50"
+                            android:text="27.5"
                             android:textColor="#FF0000"
-                            android:textSize="80sp"
+                            android:textSize="70sp"
                             android:textStyle="normal"
                             android:fontFamily="monospace"
                             android:letterSpacing="0.05" />
@@ -129,7 +133,7 @@
                 <!-- Distance parcourue -->
                 <androidx.cardview.widget.CardView
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="120dp"
                     android:layout_columnWeight="1"
                     android:layout_marginEnd="7.5dp"
                     app:cardBackgroundColor="#1a1a1a"
@@ -175,7 +179,7 @@
                 <!-- Temps écoulé -->
                 <androidx.cardview.widget.CardView
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="120dp"
                     android:layout_columnWeight="1"
                     android:layout_marginStart="7.5dp"
                     app:cardBackgroundColor="#1a1a1a"
@@ -221,7 +225,7 @@
                 <!-- Tarif par km -->
                 <androidx.cardview.widget.CardView
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="120dp"
                     android:layout_columnWeight="1"
                     android:layout_marginEnd="7.5dp"
                     android:layout_marginTop="15dp"
@@ -268,7 +272,7 @@
                 <!-- Vitesse -->
                 <androidx.cardview.widget.CardView
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="120dp"
                     android:layout_columnWeight="1"
                     android:layout_marginStart="7.5dp"
                     android:layout_marginTop="15dp"
@@ -293,7 +297,7 @@
                             android:layout_marginBottom="8dp" />
 
                         <TextView
-                            android:id="@+id/TvValue"
+                            android:id="@+id/tvVitesse"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="45"
@@ -387,5 +391,5 @@
 
             </androidx.cardview.widget.CardView>
 
-
+    </ScrollView>
 </RelativeLayout>

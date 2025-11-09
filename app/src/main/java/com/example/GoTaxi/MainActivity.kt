@@ -34,7 +34,7 @@ class MainActivity : AppCompatActivity(), OnMapReadyCallback {
     private var distance = 0.0
     private var timeElapsed = 0L
     private var tarifTotal = 0.0
-    private val tarifBase = 2.5
+    private val tarifBase = 1.5
     private val tarifParKm = 1.5
     private val tarifParMin = 0.5
 
@@ -44,7 +44,7 @@ class MainActivity : AppCompatActivity(), OnMapReadyCallback {
     private lateinit var tvTarif2: TextView
     private lateinit var btnStart: Button
     private lateinit var btnPause: Button
-    private lateinit var TvValue: TextView
+    private lateinit var tvVitesse: TextView
     private lateinit var imageViewQRCode: ImageView
 
     private var courseStarted = false
@@ -65,7 +65,7 @@ class MainActivity : AppCompatActivity(), OnMapReadyCallback {
         tvTarif2 = findViewById(R.id.tvTarif2)
         btnStart = findViewById(R.id.btnStart)
         btnPause = findViewById(R.id.btnPause)
-        TvValue = findViewById(R.id.TvValue)
+        tvVitesse = findViewById(R.id.tvVitesse)
         imageViewQRCode = findViewById(R.id.imageViewQRCode)
 
         fusedLocationClient = LocationServices.getFusedLocationProviderClient(this)
@@ -146,6 +146,8 @@ class MainActivity : AppCompatActivity(), OnMapReadyCallback {
                 if (lastLocation != null) {
                     distance += lastLocation!!.distanceTo(location) / 1000.0
                 }
+                val vitesse = location.speed * 3.6f
+                tvVitesse.text = "%.1f km/h".format(vitesse)
 
                 val currentLatLng = LatLng(location.latitude, location.longitude)
 
@@ -157,12 +159,13 @@ class MainActivity : AppCompatActivity(), OnMapReadyCallback {
 
                 lastLocation = location
                 timeElapsed += 1
-                tarifTotal = (distance * tarifParKm) + ((timeElapsed / 60.0) * tarifParMin)
+                tarifTotal = tarifBase + (distance * tarifParKm) + ((timeElapsed / 60).toInt() * tarifParMin)
 
 
                 tvDistance.text = "%.2f".format(distance)
                 tvTime.text = "%02d".format(timeElapsed / 60)
                 tvTarif.text = "%.2f".format(tarifTotal)
+                tvTarif2.text = "%.2f".format(distance * tarifParKm)
 
                 mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
 
