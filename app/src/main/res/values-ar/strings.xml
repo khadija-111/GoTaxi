@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">عداد التاكسي</string>
+    <string name="welcome">مرحبا</string>
+    <string name="login">تسجيل الدخول</string>
+    <string name="signup">إنشاء حساب</string>
+    <string name="create_account">إنشاء حساب</string>
+    <string name="email_hint">البريد الإلكتروني</string>
+    <string name="password_hint">كلمة المرور</string>
+    <string name="confirm_password_hint">تأكيد كلمة المرور</string>
+    <string name="remember_me">تذكرني</string>
+    <string name="already_have_account">لديك حساب بالفعل؟</string>
+
+    <!-- الأخطاء والرسائل -->
+    <string name="login_error">البريد الإلكتروني أو كلمة المرور غير صحيحة</string>
+    <string name="login_success">تم تسجيل الدخول بنجاح</string>
+    <string name="fill_all_fields">يرجى ملء جميع الحقول</string>
+    <string name="password_mismatch">كلمتا المرور غير متطابقتين</string>
+
+    <!-- MainActivity / العداد -->
+    <string name="course_in_progress">الرحلة جارية</string>
+    <string name="start_course">بدء الرحلة</string>
+    <string name="end_course_title">انتهت الرحلة</string>
+    <string name="end_course_text">المسافة: %1$.2f كم، الوقت: %2$d دقيقة، الأجرة: %3$.2f</string>
+</resources>
+
+
